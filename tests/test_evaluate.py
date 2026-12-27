@@ -29,7 +29,9 @@ def test_metric_conventions():
 
 
 def test_overlapping_tags_and_shared_errors():
-    labels = tags("位置不错但是房间很差")
+    assert tags("位置不错") == []
+    assert tags("不满意") == ["否定"]
+    labels = tags("位置不错但是房间不干净,很差")
     assert set(labels) == {"否定", "转折", "褒贬并存"}
     rows = [{"tags": labels, "tfidf": 1, "frozen": 1, "label": 0}]
     assert errors(rows)["转折"]["both"] == 1
