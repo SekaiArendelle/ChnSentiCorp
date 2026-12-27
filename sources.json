@@ -1,0 +1,26 @@
+{
+  "model/config.json": {
+    "url": "https://huggingface.co/uer/chinese_roberta_L-2_H-128/resolve/151f4204cbb5784c4126a89a94ef0bb044273ac0/config.json",
+    "sha256": "609dc78e1e2b5d4aaaaacacb7c1a18b2fe33f33abce38631ff48918e647da3d5"
+  },
+  "model/pytorch_model.bin": {
+    "url": "https://huggingface.co/uer/chinese_roberta_L-2_H-128/resolve/151f4204cbb5784c4126a89a94ef0bb044273ac0/pytorch_model.bin",
+    "sha256": "194e5adf1875070804fb6117eb52f66be1fbcfb6a0f04c885e1f85f707ea423c"
+  },
+  "model/vocab.txt": {
+    "url": "https://huggingface.co/uer/chinese_roberta_L-2_H-128/resolve/151f4204cbb5784c4126a89a94ef0bb044273ac0/vocab.txt",
+    "sha256": "f7863b040bae29ac474065729355252248c92d41141c1e09fbf21dd3e593a238"
+  },
+  "raw/test.parquet": {
+    "url": "https://huggingface.co/datasets/lansinuote/ChnSentiCorp/resolve/b0c4c119c3fb33b8e735969202ef9ad13d717e5a/data/test-00000-of-00001-5372924f059fe767.parquet",
+    "sha256": "39757c28f36e9d64d08dd29b3d5e0c53cc4930cde4d0af0f4cf24a66127283f5"
+  },
+  "raw/train.parquet": {
+    "url": "https://huggingface.co/datasets/lansinuote/ChnSentiCorp/resolve/b0c4c119c3fb33b8e735969202ef9ad13d717e5a/data/train-00000-of-00001-02f200ca5f2a7868.parquet",
+    "sha256": "127c29d868a0978ff024d5ff36c4283f180a55cb9bf62cbd9616397237488d66"
+  },
+  "raw/validation.parquet": {
+    "url": "https://huggingface.co/datasets/lansinuote/ChnSentiCorp/resolve/b0c4c119c3fb33b8e735969202ef9ad13d717e5a/data/validation-00000-of-00001-405befbaa3bcf1a2.parquet",
+    "sha256": "7730cae007e8f795ed72de0201578ce05ea3a2dd0fee6369e711d35c2da26163"
+  }
+}
