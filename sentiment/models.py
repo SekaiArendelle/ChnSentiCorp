@@ -28,7 +28,9 @@ class FrozenEncoder:
     def __init__(self):
         folder = DATA / "model"
         self.tokenizer = BertTokenizerFast(vocab_file=str(folder / "vocab.txt"))
-        self.model = BertModel.from_pretrained(folder, add_pooling_layer=False, local_files_only=True)
+        self.model = BertModel.from_pretrained(
+            folder, add_pooling_layer=False, local_files_only=True
+        )
         self.model.requires_grad_(False).eval()
         self.scaler = StandardScaler()
 
@@ -40,8 +42,12 @@ class FrozenEncoder:
         for start in range(0, len(order), BATCH_SIZE):
             ids = order[start : start + BATCH_SIZE]
             batch = self.tokenizer(
-                [texts[i] for i in ids], padding=True, truncation=True, max_length=MAX_LENGTH,
-                return_special_tokens_mask=True, return_tensors="pt",
+                [texts[i] for i in ids],
+                padding=True,
+                truncation=True,
+                max_length=MAX_LENGTH,
+                return_special_tokens_mask=True,
+                return_tensors="pt",
             )
             mask = batch["attention_mask"] * (1 - batch.pop("special_tokens_mask"))
             hidden = self.model(**batch).last_hidden_state

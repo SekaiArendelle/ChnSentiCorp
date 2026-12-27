@@ -32,7 +32,7 @@ def fetch():
 
 def clean(text):
     text = unicodedata.normalize("NFKC", html.unescape(text or ""))
-    text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
+    text = re.sub(r"<br\s*/?>", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"[\u200b\ufeff]", "", text)
     return " ".join(text.split())
 
@@ -43,7 +43,7 @@ def prepare(raw):
     stats = {}
     for split in SPLITS:
         rows = raw[split]
-        stats[split] = dict(raw=len(rows), empty=0, conflict=0, duplicate=0)
+        stats[split] = {"raw": len(rows), "empty": 0, "conflict": 0, "duplicate": 0}
         for index, row in enumerate(rows):
             text = clean(row["text"])
             label = row["label"]
@@ -53,7 +53,7 @@ def prepare(raw):
                 stats[split]["empty"] += 1
                 continue
             key = text.replace(" ", "").casefold()
-            groups[key].append((split, dict(id=f"{split}:{index}", text=text, label=label)))
+            groups[key].append((split, {"id": f"{split}:{index}", "text": text, "label": label}))
 
     for group in groups.values():
         conflict = len({row["label"] for _, row in group}) > 1

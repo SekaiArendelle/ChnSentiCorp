@@ -7,13 +7,22 @@ def test_clean():
 
 def test_global_dedup():
     def row(text, label=1):
-        return dict(text=text, label=label)
+        return {"text": text, "label": label}
 
-    data, stats = prepare({
-        "train": [row(" 好 A "), row("差", 0), row(" ")],
-        "validation": [row("差")],
-        "test": [row("好a"), row("好a")],
-    })
+    data, stats = prepare(
+        {
+            "train": [row(" 好 A "), row("差", 0), row(" ")],
+            "validation": [row("差")],
+            "test": [row("好a"), row("好a")],
+        }
+    )
     assert not data["train"] and not data["validation"]
     assert len(data["test"]) == 1
-    assert stats["train"] == dict(raw=3, empty=1, conflict=1, duplicate=1, kept=0, positive=0)
+    assert stats["train"] == {
+        "raw": 3,
+        "empty": 1,
+        "conflict": 1,
+        "duplicate": 1,
+        "kept": 0,
+        "positive": 0,
+    }
